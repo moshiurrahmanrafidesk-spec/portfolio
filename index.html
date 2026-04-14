@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ঘরের বাজার | অর্গানিক ও প্রিমিয়াম খাবার</title>
+
+    <!-- 🎨 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ⚙️ Orange 400 Based Color Scheme -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#fb923c',
+              'primary-dark': '#ea580c',
+              'primary-darker': '#c2410c',
+              'primary-light': '#fdba74',
+              'primary-lighter': '#ffedd5',
+              accent: '#f59e0b',
+              danger: '#ef4444',
+              'gray-bg': '#fafafa',
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- 🔗 Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;700&family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      .slider-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .slider-dot.active {
+        background: white;
+        width: 24px;
+        border-radius: 5px;
+      }
+      .mobile-menu {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+      }
+      .mobile-menu.open {
+        max-height: 600px;
+      }
+      .img-zoom img {
+        transition: transform 0.5s;
+      }
+      .img-zoom:hover img {
+        transform: scale(1.08);
+      }
+      @keyframes slideIn {
+        from {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+      @keyframes slideOut {
+        from {
+          transform: translateX(0);
+          opacity: 1;
+        }
+        to {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+      }
+      .toast-enter {
+        animation: slideIn 0.4s ease;
+      }
+      .toast-exit {
+        animation: slideOut 0.4s ease;
+      }
+      .product-card {
+        transition: all 0.3s ease;
+      }
+      .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 40px rgba(251, 146, 60, 0.15);
+      }
+      @keyframes cartBounce {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.3);
+        }
+      }
+      .cart-bounce {
+        animation: cartBounce 0.4s ease;
+      }
+    </style>
+  </head>
+
+  <body class="bg-gray-bg">
+    <!-- 🔷 TOP BAR -->
+    <div class="bg-primary-darker text-white text-xs sm:text-sm">
+      <div class="max-w-7xl mx-auto px-4 py-2">
+        <div class="flex justify-between items-center">
+          <div class="flex gap-4">
+            <a href="tel:+8801576762848" class="hover:text-primary-light transition"
+              >📞 +880 1576-762848</a
+            >
+            <a href="mailto:info@ghorerbazar.com" class="hover:text-primary-light transition"
+              >✉️ info@ghorerbazar.com</a
+            >
+          </div>
+          <div class="hidden md:flex gap-4">
+            <a href="#" class="hover:text-primary-light transition">অর্ডার ট্র্যাক</a>
+            <a href="#" class="hover:text-primary-light transition">সাহায্য</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🔷 NAVIGATION -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="flex items-center justify-between h-16">
+          <button
+            onclick="toggleMenu()"
+            class="md:hidden p-2 hover:bg-primary-lighter rounded-lg transition"
+          >
+            <svg
+              class="w-6 h-6 text-primary-dark"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
+
+          <!-- 🏷️ লোগো -->
+          <a href="/" class="flex items-center gap-2">
+            <img
+              src="./Images/Logo.png"
+              alt="ঘরের বাজার লোগো"
+              class="h-10 sm:h-12 w-auto"
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'flex';
+              "
+            />
+            <div
+              class="hidden w-10 h-10 sm:w-12 sm:h-12 bg-primary rounded-lg items-center justify-center"
+            >
+              <span class="text-white font-bold text-xl sm:text-2xl">ঘ</span>
+            </div>
+            <span class="hidden sm:block text-xl sm:text-2xl font-bold text-primary-dark"
+              >ঘরের বাজার</span
+            >
+          </a>
+
+          <!-- 🔍 সার্চ -->
+          <div class="hidden md:flex flex-1 max-w-md mx-8">
+            <form onsubmit="handleSearch(event)" class="w-full relative">
+              <input
+                type="text"
+                placeholder="প্রোডাক্ট সার্চ করুন..."
+                class="w-full pl-4 pr-12 py-2.5 border-2 border-orange-200 rounded-full focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition"
+              />
+              <button
+                type="submit"
+                class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 bg-primary text-white rounded-full hover:bg-primary-dark transition flex items-center justify-center"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                  />
+                </svg>
+              </button>
+            </form>
+          </div>
+
+          <!-- 👤 ডান পাশের বাটন -->
+          <div class="flex items-center gap-2 sm:gap-3">
+            <a
+              href="https://wa.me/8801576762848"
+              target="_blank"
+              class="hidden sm:flex items-center gap-2 px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 transition font-medium"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                />
+              </svg>
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 📱 মোবাইল মেনু -->
+      <div id="mobileMenu" class="mobile-menu md:hidden bg-white border-t border-orange-200">
+        <div class="px-4 py-3 space-y-2">
+          <a href="#" class="block py-2.5 px-3 rounded-lg hover:bg-primary-lighter transition"
+            >🏠 হোম</a
+          >
+          <a href="#" class="block py-2.5 px-3 rounded-lg hover:bg-primary-lighter transition"
+            >📦 সব ক্যাটাগরি</a
+          >
+          <a
+            href="https://wa.me/8801576762848"
+            target="_blank"
+            class="block py-2.5 px-3 rounded-lg hover:bg-primary-lighter transition text-green-600 font-medium"
+            >📱 WhatsApp অর্ডার</a
+          >
+          <a href="#" class="block py-2.5 px-3 rounded-lg hover:bg-primary-lighter transition"
+            >ℹ️ আমাদের সম্পর্কে</a
+          >
+          <a href="#" class="block py-2.5 px-3 rounded-lg hover:bg-primary-lighter transition"
+            >📞 যোগাযোগ</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- 🔷 HERO SLIDER -->
+    <section class="relative overflow-hidden bg-primary-lighter">
+      <div id="heroSlider">
+        <!-- স্লাইড ১ -->
+        <div
+          class="slide flex flex-col md:flex-row min-h-[300px] sm:min-h-[380px] md:min-h-[480px]"
+        >
+          <div class="w-full md:w-[60%] relative overflow-hidden">
+            <img
+              src="./Images/banner.jpeg"
+              alt="ঘরের বাজার"
+              class="w-full h-full object-cover"
+              onerror="
+                this.style.display = 'none';
+                this.parentElement.style.background = 'linear-gradient(135deg, #c2410c, #fb923c)';
+              "
+            />
+          </div>
+          <div
+            class="w-full md:w-[40%] flex items-center justify-center bg-gradient-to-br from-primary-darker via-primary-dark to-primary p-6 sm:p-8 md:p-12"
+          >
+            <div class="text-center md:text-left max-w-sm">
+              <span
+                class="inline-block px-4 py-1.5 bg-accent text-white text-sm font-bold rounded-full mb-4 animate-pulse"
+                >🔥 মেগা সেল</span
+              >
+              <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
+                ৫০% পর্যন্ত ছাড়
+              </h2>
+              <p class="text-white/80 text-sm sm:text-base mb-6">
+                সীমিত সময়ের জন্য সব প্রোডাক্টে বিশাল ছাড়
+              </p>
+              <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+                <a
+                  href="#products"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-primary font-bold rounded-full hover:bg-primary-lighter transition shadow-lg text-sm"
+                  >🛒 শপ করুন</a
+                >
+                <a
+                  href="https://wa.me/8801576762848"
+                  target="_blank"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-white text-white font-bold rounded-full hover:bg-white/10 transition text-sm"
+                  >📱 WhatsApp</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- স্লাইড ২ -->
+        <div
+          class="slide hidden flex flex-col md:flex-row min-h-[300px] sm:min-h-[380px] md:min-h-[480px]"
+        >
+          <div class="w-full md:w-[60%] relative overflow-hidden">
+            <img
+              src="./Images/banner 2.jpg"
+              alt="ঘরের বাজার"
+              class="w-full h-full object-cover"
+              onerror="
+                this.style.display = 'none';
+                this.parentElement.style.background = 'linear-gradient(135deg, #ea580c, #fdba74)';
+              "
+            />
+          </div>
+          <div
+            class="w-full md:w-[40%] flex items-center justify-center bg-gradient-to-br from-orange-800 via-orange-700 to-amber-600 p-6 sm:p-8 md:p-12"
+          >
+            <div class="text-center md:text-left max-w-sm">
+              <span
+                class="inline-block px-4 py-1.5 bg-accent text-white text-sm font-bold rounded-full mb-4"
+                >✨ নতুন সংগ্রহ</span
+              >
+              <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
+                প্রিমিয়াম খেজুর ও মধু
+              </h2>
+              <p class="text-white/80 text-sm sm:text-base mb-6">
+                সেরা মানের আরব খেজুর ও সুন্দরবন মধু
+              </p>
+              <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+                <a
+                  href="#products"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-primary-dark font-bold rounded-full hover:bg-primary-lighter transition shadow-lg text-sm"
+                  >🛒 শপ করুন</a
+                >
+                <a
+                  href="https://wa.me/8801576762848"
+                  target="_blank"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-white text-white font-bold rounded-full hover:bg-white/10 transition text-sm"
+                  >📱 WhatsApp</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- স্লাইডার কন্ট্রোল -->
+      <button
+        onclick="prevSlide()"
+        class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 bg-white/20 backdrop-blur-sm text-white rounded-full hover:bg-white/40 transition flex items-center justify-center z-10"
+      >
+        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M15 19l-7-7 7-7"
+          />
+        </svg>
+      </button>
+      <button
+        onclick="nextSlide()"
+        class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 bg-white/20 backdrop-blur-sm text-white rounded-full hover:bg-white/40 transition flex items-center justify-center z-10"
+      >
+        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+
+      <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+        <button class="slider-dot active" onclick="goToSlide(0)"></button>
+        <button class="slider-dot" onclick="goToSlide(1)"></button>
+      </div>
+    </section>
+
+    <!-- 🔷 FEATURES -->
+    <section class="bg-white border-b border-orange-200 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 py-6">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-12 h-12 bg-primary-lighter rounded-full flex items-center justify-center flex-shrink-0"
+            >
+              <svg
+                class="w-6 h-6 text-primary-dark"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"
+                />
+              </svg>
+            </div>
+            <div>
+              <p class="font-semibold text-sm text-gray-800">ঢাকায় ফ্রি ডেলিভারি</p>
+              <p class="text-xs text-gray-500">৳৫০০+ অর্ডারে</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div
+              class="w-12 h-12 bg-primary-lighter rounded-full flex items-center justify-center flex-shrink-0"
+            >
+              <svg
+                class="w-6 h-6 text-primary-dark"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                />
+              </svg>
+            </div>
+            <div>
+              <p class="font-semibold text-sm text-gray-800">১০০% অর্গানিক</p>
+              <p class="text-xs text-gray-500">সার্টিফাইড প্রোডাক্ট</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div
+              class="w-12 h-12 bg-primary-lighter rounded-full flex items-center justify-center flex-shrink-0"
+            >
+              <svg
+                class="w-6 h-6 text-primary-dark"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"
+                />
+              </svg>
+            </div>
+            <div>
+              <p class="font-semibold text-sm text-gray-800">ক্যাশ অন ডেলিভারি</p>
+              <p class="text-xs text-gray-500">সারা বাংলাদেশে</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div
+              class="w-12 h-12 bg-primary-lighter rounded-full flex items-center justify-center flex-shrink-0"
+            >
+              <svg
+                class="w-6 h-6 text-primary-dark"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                />
+              </svg>
+            </div>
+            <div>
+              <p class="font-semibold text-sm text-gray-800">৭ দিন রিটার্ন</p>
+              <p class="text-xs text-gray-500">সহজ রিটার্ন পলিসি</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🔷 PRODUCTS (WhatsApp Order Buttons) -->
+    <section id="products" class="py-12 sm:py-16 bg-gray-bg">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-10">
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-3">
+            🔥 জনপ্রিয় প্রোডাক্ট
+          </h2>
+          <p class="text-gray-600 text-sm sm:text-base">WhatsApp এ অর্ডার করতে বাটনে ক্লিক করুন</p>
+        </div>
+
+        <div
+          id="productGrid"
+          class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6"
+        >
+          <!-- প্রোডাক্ট ১ -->
+          <div
+            class="product-card bg-white rounded-xl shadow-md overflow-hidden group relative"
+            data-category="honey"
+          >
+            <div class="p-4 img-zoom">
+              <div
+                class="aspect-square bg-primary-lighter rounded-lg flex items-center justify-center overflow-hidden"
+              >
+                <img
+                  src="./Images/Products/product1.jpg"
+                  alt="প্রোডাক্ট ১"
+                  class="w-full h-full object-contain p-2"
+                  onerror="
+                    this.style.display = 'none';
+                    this.parentElement.innerHTML = '<div class=\'text-6xl\'>📦</div>';
+                  "
+                />
+              </div>
+              <span
+                class="absolute top-3 left-3 px-2.5 py-1 bg-primary text-white text-xs font-bold rounded-full"
+                >নতুন</span
+              >
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-gray-500 mb-1">প্রিমিয়াম কোয়ালিটি</p>
+              <h3
+                class="text-sm font-medium mb-2 line-clamp-2 group-hover:text-primary-dark transition min-h-[2.5rem]"
+              >
+                প্রিমিয়াম অর্গানিক প্রোডাক্ট ১
+              </h3>
+              <div class="flex items-center gap-1 mb-2 text-accent text-sm">
+                <span>⭐⭐⭐⭐</span><span class="text-gray-300">☆</span
+                ><span class="text-xs text-gray-500 ml-1">(৪.৫)</span>
+              </div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg font-bold text-gray-800">৳৮৫০</span
+                ><span class="text-sm text-gray-400 line-through">৳১,০০০</span>
+              </div>
+              <button
+                onclick="orderOnWhatsApp('প্রিমিয়াম অর্গানিক প্রোডাক্ট ১', 850)"
+                class="w-full py-2.5 bg-green-500 text-white text-sm font-semibold rounded-lg hover:bg-green-600 transition flex items-center justify-center gap-2"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                  />
+                </svg>
+                WhatsApp এ অর্ডার
+              </button>
+            </div>
+          </div>
+
+          <!-- প্রোডাক্ট ২ -->
+          <div
+            class="product-card bg-white rounded-xl shadow-md overflow-hidden group relative"
+            data-category="dates"
+          >
+            <div class="p-4 img-zoom">
+              <div
+                class="aspect-square bg-primary-lighter rounded-lg flex items-center justify-center overflow-hidden"
+              >
+                <img
+                  src="./Images/Products/product2.jpg"
+                  alt="প্রোডাক্ট ২"
+                  class="w-full h-full object-contain p-2"
+                  onerror="
+                    this.style.display = 'none';
+                    this.parentElement.innerHTML = '<div class=\'text-6xl\'>📦</div>';
+                  "
+                />
+              </div>
+              <span
+                class="absolute top-3 left-3 px-2.5 py-1 bg-danger text-white text-xs font-bold rounded-full"
+                >-২০%</span
+              >
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-gray-500 mb-1">বেস্টসেলার</p>
+              <h3
+                class="text-sm font-medium mb-2 line-clamp-2 group-hover:text-primary-dark transition min-h-[2.5rem]"
+              >
+                প্রিমিয়াম অর্গানিক প্রোডাক্ট ২
+              </h3>
+              <div class="flex items-center gap-1 mb-2 text-accent text-sm">
+                <span>⭐⭐⭐⭐⭐</span><span class="text-xs text-gray-500 ml-1">(৫.০)</span>
+              </div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg font-bold text-gray-800">৳১,২০০</span
+                ><span class="text-sm text-gray-400 line-through">৳১,৫০০</span>
+              </div>
+              <button
+                onclick="orderOnWhatsApp('প্রিমিয়াম অর্গানিক প্রোডাক্ট ২', 1200)"
+                class="w-full py-2.5 bg-green-500 text-white text-sm font-semibold rounded-lg hover:bg-green-600 transition flex items-center justify-center gap-2"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                  />
+                </svg>
+                WhatsApp এ অর্ডার
+              </button>
+            </div>
+          </div>
+
+          <!-- প্রোডাক্ট ৩ -->
+          <div
+            class="product-card bg-white rounded-xl shadow-md overflow-hidden group relative"
+            data-category="honey"
+          >
+            <div class="p-4 img-zoom">
+              <div
+                class="aspect-square bg-primary-lighter rounded-lg flex items-center justify-center overflow-hidden"
+              >
+                <img
+                  src="./Images/Products/product3.jpg"
+                  alt="প্রোডাক্ট ৩"
+                  class="w-full h-full object-contain p-2"
+                  onerror="
+                    this.style.display = 'none';
+                    this.parentElement.innerHTML = '<div class=\'text-6xl\'>📦</div>';
+                  "
+                />
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-gray-500 mb-1">অর্গানিক</p>
+              <h3
+                class="text-sm font-medium mb-2 line-clamp-2 group-hover:text-primary-dark transition min-h-[2.5rem]"
+              >
+                প্রিমিয়াম অর্গানিক প্রোডাক্ট ৩
+              </h3>
+              <div class="flex items-center gap-1 mb-2 text-accent text-sm">
+                <span>⭐⭐⭐⭐</span><span class="text-gray-300">☆</span
+                ><span class="text-xs text-gray-500 ml-1">(৪.২)</span>
+              </div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg font-bold text-gray-800">৳৬৫০</span>
+              </div>
+              <button
+                onclick="orderOnWhatsApp('প্রিমিয়াম অর্গানিক প্রোডাক্ট ৩', 650)"
+                class="w-full py-2.5 bg-green-500 text-white text-sm font-semibold rounded-lg hover:bg-green-600 transition flex items-center justify-center gap-2"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                  />
+                </svg>
+                WhatsApp এ অর্ডার
+              </button>
+            </div>
+          </div>
+
+          <!-- প্রোডাক্ট ৪ -->
+          <div
+            class="product-card bg-white rounded-xl shadow-md overflow-hidden group relative"
+            data-category="nuts"
+          >
+            <div class="p-4 img-zoom">
+              <div
+                class="aspect-square bg-primary-lighter rounded-lg flex items-center justify-center overflow-hidden"
+              >
+                <img
+                  src="./Images/Products/product4.jpg"
+                  alt="প্রোডাক্ট ৪"
+                  class="w-full h-full object-contain p-2"
+                  onerror="
+                    this.style.display = 'none';
+                    this.parentElement.innerHTML = '<div class=\'text-6xl\'>📦</div>';
+                  "
+                />
+              </div>
+              <span
+                class="absolute top-3 left-3 px-2.5 py-1 bg-primary text-white text-xs font-bold rounded-full"
+                >নতুন</span
+              >
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-gray-500 mb-1">প্রিমিয়াম</p>
+              <h3
+                class="text-sm font-medium mb-2 line-clamp-2 group-hover:text-primary-dark transition min-h-[2.5rem]"
+              >
+                প্রিমিয়াম অর্গানিক প্রোডাক্ট ৪
+              </h3>
+              <div class="flex items-center gap-1 mb-2 text-accent text-sm">
+                <span>⭐⭐⭐⭐⭐</span><span class="text-xs text-gray-500 ml-1">(৪.৮)</span>
+              </div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg font-bold text-gray-800">৳৯৫০</span
+                ><span class="text-sm text-gray-400 line-through">৳১,১০০</span>
+              </div>
+              <button
+                onclick="orderOnWhatsApp('প্রিমিয়াম অর্গানিক প্রোডাক্ট ৪', 950)"
+                class="w-full py-2.5 bg-green-500 text-white text-sm font-semibold rounded-lg hover:bg-green-600 transition flex items-center justify-center gap-2"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                  />
+                </svg>
+                WhatsApp এ অর্ডার
+              </button>
+            </div>
+          </div>
+
+          <!-- প্রোডাক্ট ৫ -->
+          <div
+            class="product-card bg-white rounded-xl shadow-md overflow-hidden group relative"
+            data-category="honey"
+          >
+            <div class="p-4 img-zoom">
+              <div
+                class="aspect-square bg-primary-lighter rounded-lg flex items-center justify-center overflow-hidden"
+              >
+                <img
+                  src="./Images/Products/product5.jpg"
+                  alt="প্রোডাক্ট ৫"
+                  class="w-full h-full object-contain p-2"
+                  onerror="
+                    this.style.display = 'none';
+                    this.parentElement.innerHTML = '<div class=\'text-6xl\'>📦</div>';
+                  "
+                />
+              </div>
+              <span
+                class="absolute top-3 left-3 px-2.5 py-1 bg-danger text-white text-xs font-bold rounded-full"
+                >-৩৫%</span
+              >
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-gray-500 mb-1">স্পেশাল অফার</p>
+              <h3
+                class="text-sm font-medium mb-2 line-clamp-2 group-hover:text-primary-dark transition min-h-[2.5rem]"
+              >
+                প্রিমিয়াম অর্গানিক প্রোডাক্ট ৫
+              </h3>
+              <div class="flex items-center gap-1 mb-2 text-accent text-sm">
+                <span>⭐⭐⭐⭐⭐</span><span class="text-xs text-gray-500 ml-1">(৪.৯)</span>
+              </div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg font-bold text-gray-800">৳১,৩০০</span
+                ><span class="text-sm text-gray-400 line-through">৳২,০০০</span>
+              </div>
+              <button
+                onclick="orderOnWhatsApp('প্রিমিয়াম অর্গানিক প্রোডাক্ট ৫', 1300)"
+                class="w-full py-2.5 bg-green-500 text-white text-sm font-semibold rounded-lg hover:bg-green-600 transition flex items-center justify-center gap-2"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                  />
+                </svg>
+                WhatsApp এ অর্ডার
+              </button>
+            </div>
+          </div>
+
+          <!-- প্রোডাক্ট ৬ -->
+          <div
+            class="product-card bg-white rounded-xl shadow-md overflow-hidden group relative"
+            data-category="dates"
+          >
+            <div class="p-4 img-zoom">
+              <div
+                class="aspect-square bg-primary-lighter rounded-lg flex items-center justify-center overflow-hidden"
+              >
+                <img
+                  src="./Images/Products/product6.jpg"
+                  alt="প্রোডাক্ট ৬"
+                  class="w-full h-full object-contain p-2"
+                  onerror="
+                    this.style.display = 'none';
+                    this.parentElement.innerHTML = '<div class=\'text-6xl\'>📦</div>';
+                  "
+                />
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-gray-500 mb-1">প্রিমিয়াম</p>
+              <h3
+                class="text-sm font-medium mb-2 line-clamp-2 group-hover:text-primary-dark transition min-h-[2.5rem]"
+              >
+                প্রিমিয়াম অর্গানিক প্রোডাক্ট ৬
+              </h3>
+              <div class="flex items-center gap-1 mb-2 text-accent text-sm">
+                <span>⭐⭐⭐⭐</span><span class="text-gray-300">☆</span
+                ><span class="text-xs text-gray-500 ml-1">(৪.৩)</span>
+              </div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg font-bold text-gray-800">৳৭৫০</span
+                ><span class="text-sm text-gray-400 line-through">৳৯০০</span>
+              </div>
+              <button
+                onclick="orderOnWhatsApp('প্রিমিয়াম অর্গানিক প্রোডাক্ট ৬', 750)"
+                class="w-full py-2.5 bg-green-500 text-white text-sm font-semibold rounded-lg hover:bg-green-600 transition flex items-center justify-center gap-2"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                  />
+                </svg>
+                WhatsApp এ অর্ডার
+              </button>
+            </div>
+          </div>
+
+          <!-- প্রোডাক্ট ৭ -->
+          <div
+            class="product-card bg-white rounded-xl shadow-md overflow-hidden group relative"
+            data-category="oil"
+          >
+            <div class="p-4 img-zoom">
+              <div
+                class="aspect-square bg-primary-lighter rounded-lg flex items-center justify-center overflow-hidden"
+              >
+                <img
+                  src="./Images/Products/product7.jpg"
+                  alt="প্রোডাক্ট ৭"
+                  class="w-full h-full object-contain p-2"
+                  onerror="
+                    this.style.display = 'none';
+                    this.parentElement.innerHTML = '<div class=\'text-6xl\'>📦</div>';
+                  "
+                />
+              </div>
+              <span
+                class="absolute top-3 left-3 px-2.5 py-1 bg-primary text-white text-xs font-bold rounded-full"
+                >নতুন</span
+              >
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-gray-500 mb-1">অর্গানিক</p>
+              <h3
+                class="text-sm font-medium mb-2 line-clamp-2 group-hover:text-primary-dark transition min-h-[2.5rem]"
+              >
+                প্রিমিয়াম অর্গানিক প্রোডাক্ট ৭
+              </h3>
+              <div class="flex items-center gap-1 mb-2 text-accent text-sm">
+                <span>⭐⭐⭐⭐⭐</span><span class="text-xs text-gray-500 ml-1">(৪.৭)</span>
+              </div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg font-bold text-gray-800">৳১,১০০</span>
+              </div>
+              <button
+                onclick="orderOnWhatsApp('প্রিমিয়াম অর্গানিক প্রোডাক্ট ৭', 1100)"
+                class="w-full py-2.5 bg-green-500 text-white text-sm font-semibold rounded-lg hover:bg-green-600 transition flex items-center justify-center gap-2"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                  />
+                </svg>
+                WhatsApp এ অর্ডার
+              </button>
+            </div>
+          </div>
+
+          <!-- প্রোডাক্ট ৮ -->
+          <div
+            class="product-card bg-white rounded-xl shadow-md overflow-hidden group relative"
+            data-category="nuts"
+          >
+            <div class="p-4 img-zoom">
+              <div
+                class="aspect-square bg-primary-lighter rounded-lg flex items-center justify-center overflow-hidden"
+              >
+                <img
+                  src="./Images/Products/product8.jpg"
+                  alt="প্রোডাক্ট ৮"
+                  class="w-full h-full object-contain p-2"
+                  onerror="
+                    this.style.display = 'none';
+                    this.parentElement.innerHTML = '<div class=\'text-6xl\'>📦</div>';
+                  "
+                />
+              </div>
+              <span
+                class="absolute top-3 left-3 px-2.5 py-1 bg-danger text-white text-xs font-bold rounded-full"
+                >-১৫%</span
+              >
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-gray-500 mb-1">বেস্টসেলার</p>
+              <h3
+                class="text-sm font-medium mb-2 line-clamp-2 group-hover:text-primary-dark transition min-h-[2.5rem]"
+              >
+                প্রিমিয়াম অর্গানিক প্রোডাক্ট ৮
+              </h3>
+              <div class="flex items-center gap-1 mb-2 text-accent text-sm">
+                <span>⭐⭐⭐⭐</span><span class="text-gray-300">☆</span
+                ><span class="text-xs text-gray-500 ml-1">(৪.১)</span>
+              </div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg font-bold text-gray-800">৳৫৫০</span
+                ><span class="text-sm text-gray-400 line-through">৳৬৫০</span>
+              </div>
+              <button
+                onclick="orderOnWhatsApp('প্রিমিয়াম অর্গানিক প্রোডাক্ট ৮', 550)"
+                class="w-full py-2.5 bg-green-500 text-white text-sm font-semibold rounded-lg hover:bg-green-600 transition flex items-center justify-center gap-2"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                  />
+                </svg>
+                WhatsApp এ অর্ডার
+              </button>
+            </div>
+          </div>
+
+          <!-- প্রোডাক্ট ৯ -->
+          <div
+            class="product-card bg-white rounded-xl shadow-md overflow-hidden group relative"
+            data-category="honey"
+          >
+            <div class="p-4 img-zoom">
+              <div
+                class="aspect-square bg-primary-lighter rounded-lg flex items-center justify-center overflow-hidden"
+              >
+                <img
+                  src="./Images/Products/product9.jpg"
+                  alt="প্রোডাক্ট ৯"
+                  class="w-full h-full object-contain p-2"
+                  onerror="
+                    this.style.display = 'none';
+                    this.parentElement.innerHTML = '<div class=\'text-6xl\'>📦</div>';
+                  "
+                />
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-gray-500 mb-1">প্রিমিয়াম</p>
+              <h3
+                class="text-sm font-medium mb-2 line-clamp-2 group-hover:text-primary-dark transition min-h-[2.5rem]"
+              >
+                প্রিমিয়াম অর্গানিক প্রোডাক্ট ৯
+              </h3>
+              <div class="flex items-center gap-1 mb-2 text-accent text-sm">
+                <span>⭐⭐⭐⭐⭐</span><span class="text-xs text-gray-500 ml-1">(৪.৬)</span>
+              </div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg font-bold text-gray-800">৳৮০০</span>
+              </div>
+              <button
+                onclick="orderOnWhatsApp('প্রিমিয়াম অর্গানিক প্রোডাক্ট ৯', 800)"
+                class="w-full py-2.5 bg-green-500 text-white text-sm font-semibold rounded-lg hover:bg-green-600 transition flex items-center justify-center gap-2"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                  />
+                </svg>
+                WhatsApp এ অর্ডার
+              </button>
+            </div>
+          </div>
+
+          <!-- প্রোডাক্ট ১০ -->
+          <div
+            class="product-card bg-white rounded-xl shadow-md overflow-hidden group relative"
+            data-category="dates"
+          >
+            <div class="p-4 img-zoom">
+              <div
+                class="aspect-square bg-primary-lighter rounded-lg flex items-center justify-center overflow-hidden"
+              >
+                <img
+                  src="./Images/Products/product10.jpg"
+                  alt="প্রোডাক্ট ১০"
+                  class="w-full h-full object-contain p-2"
+                  onerror="
+                    this.style.display = 'none';
+                    this.parentElement.innerHTML = '<div class=\'text-6xl\'>📦</div>';
+                  "
+                />
+              </div>
+              <span
+                class="absolute top-3 left-3 px-2.5 py-1 bg-primary text-white text-xs font-bold rounded-full"
+                >বেস্টসেলার</span
+              >
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-gray-500 mb-1">স্পেশাল</p>
+              <h3
+                class="text-sm font-medium mb-2 line-clamp-2 group-hover:text-primary-dark transition min-h-[2.5rem]"
+              >
+                প্রিমিয়াম অর্গানিক প্রোডাক্ট ১০
+              </h3>
+              <div class="flex items-center gap-1 mb-2 text-accent text-sm">
+                <span>⭐⭐⭐⭐⭐</span><span class="text-xs text-gray-500 ml-1">(৫.০)</span>
+              </div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-lg font-bold text-gray-800">৳১,৫০০</span
+                ><span class="text-sm text-gray-400 line-through">৳১,৮০০</span>
+              </div>
+              <button
+                onclick="orderOnWhatsApp('প্রিমিয়াম অর্গানিক প্রোডাক্ট ১০', 1500)"
+                class="w-full py-2.5 bg-green-500 text-white text-sm font-semibold rounded-lg hover:bg-green-600 transition flex items-center justify-center gap-2"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                  />
+                </svg>
+                WhatsApp এ অর্ডার
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-10">
+          <a
+            href="https://wa.me/8801576762848?text=আসসালামু%20আলাইকুম!%0A%0Aআমি%20আরও%20প্রোডাক্ট%20দেখতে%20চাই"
+            target="_blank"
+            class="inline-flex items-center gap-2 px-8 py-3.5 bg-green-500 text-white font-semibold rounded-full hover:bg-green-600 transition shadow-lg hover:shadow-xl"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+              />
+            </svg>
+            সব প্রোডাক্ট দেখতে WhatsApp করুন
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🔷 FOOTER -->
+    <footer class="bg-primary-darker text-gray-200 pt-12 pb-6">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+          <div class="col-span-2 md:col-span-1">
+            <img
+              src="./Images/Logo.png"
+              alt="ঘরের বাজার"
+              class="h-12 mb-4"
+              onerror="this.style.display = 'none'"
+            />
+            <p class="text-sm mb-4 text-gray-300">
+              বাংলাদেশের সবচেয়ে বিশ্বস্ত অর্গানিক ফুড অনলাইন শপ
+            </p>
+            <div class="flex gap-3">
+              <a
+                href="#"
+                class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary transition"
+                >f</a
+              >
+              <a
+                href="#"
+                class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary transition"
+                >in</a
+              >
+              <a
+                href="#"
+                class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary transition"
+                >yt</a
+              >
+            </div>
+          </div>
+          <div>
+            <h4 class="font-bold text-white mb-4">কুইক লিংক</h4>
+            <ul class="space-y-2.5 text-sm">
+              <li><a href="#" class="hover:text-primary-light transition">আমাদের সম্পর্কে</a></li>
+              <li><a href="#" class="hover:text-primary-light transition">যোগাযোগ</a></li>
+              <li><a href="#" class="hover:text-primary-light transition">FAQ</a></li>
+              <li><a href="#" class="hover:text-primary-light transition">শিপিং পলিসি</a></li>
+              <li><a href="#" class="hover:text-primary-light transition">রিটার্ন পলিসি</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold text-white mb-4">ক্যাটাগরি</h4>
+            <ul class="space-y-2.5 text-sm">
+              <li><a href="#" class="hover:text-primary-light transition">মধু</a></li>
+              <li><a href="#" class="hover:text-primary-light transition">খেজুর</a></li>
+              <li><a href="#" class="hover:text-primary-light transition">বাদাম</a></li>
+              <li><a href="#" class="hover:text-primary-light transition">তেল</a></li>
+              <li><a href="#" class="hover:text-primary-light transition">মসলা</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold text-white mb-4">যোগাযোগ</h4>
+            <ul class="space-y-3 text-sm">
+              <li class="flex items-start gap-2">
+                <span class="text-primary-light">📍</span><span>ধানমন্ডি, ঢাকা-১২০৯</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-primary-light">📞</span
+                ><a href="tel:+8801576762848" class="hover:text-primary-light transition"
+                  >+880 1576-762848</a
+                >
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-primary-light">✉️</span
+                ><a href="mailto:info@ghorerbazar.com" class="hover:text-primary-light transition"
+                  >info@ghorerbazar.com</a
+                >
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-primary-light">🕐</span><span>সকাল ৯টা - রাত ১০টা</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="border-t border-white/10 pt-6 mb-6">
+          <p class="text-sm text-gray-300 mb-3 text-center">আমরা গ্রহণ করি</p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <span class="px-4 py-2 bg-white/10 rounded-lg text-xs font-medium">💳 বিকাশ</span>
+            <span class="px-4 py-2 bg-white/10 rounded-lg text-xs font-medium">💳 নগদ</span>
+            <span class="px-4 py-2 bg-white/10 rounded-lg text-xs font-medium">💳 রকেট</span>
+            <span class="px-4 py-2 bg-white/10 rounded-lg text-xs font-medium">💳 ভিসা</span>
+            <span class="px-4 py-2 bg-white/10 rounded-lg text-xs font-medium"
+              >💳 মাস্টারকার্ড</span
+            >
+            <span class="px-4 py-2 bg-white/10 rounded-lg text-xs font-medium"
+              >💵 ক্যাশ অন ডেলিভারি</span
+            >
+          </div>
+        </div>
+        <div class="border-t border-white/10 pt-6 text-center text-sm text-gray-400">
+          <p>&copy; ২০২৪ ঘরের বাজার। সর্বস্বত্ব সংরক্ষিত।</p>
+          <p class="mt-1 text-xs">🟠 WhatsApp: +880 1576-762848</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 🔷 FLOATING ELEMENTS -->
+    <button
+      id="backToTop"
+      onclick="scrollToTop()"
+      class="fixed bottom-5 right-5 w-12 h-12 bg-primary text-white rounded-full shadow-lg hover:bg-primary-dark transition flex items-center justify-center z-50 opacity-0 invisible"
+      aria-label="উপরে যান"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M5 10l7-7m0 0l7 7m-7-7v18"
+        />
+      </svg>
+    </button>
+
+    <a
+      href="https://wa.me/8801576762848"
+      target="_blank"
+      class="fixed bottom-5 left-5 w-14 h-14 bg-green-500 text-white rounded-full shadow-lg hover:bg-green-600 transition flex items-center justify-center z-50"
+      aria-label="WhatsApp"
+    >
+      <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+        />
+      </svg>
+    </a>
+
+    <div id="toastContainer" class="fixed top-20 right-4 z-[100] space-y-2"></div>
+
+    <!-- 🔷 JAVASCRIPT -->
+    <script>
+      let currentSlide = 0;
+      const totalSlides = document.querySelectorAll('.slide').length;
+      let autoSlideInterval;
+
+      // 📱 মোবাইল মেনু
+      function toggleMenu() {
+        document.getElementById('mobileMenu').classList.toggle('open');
+      }
+
+      // 🔍 সার্চ
+      function handleSearch(e) {
+        e.preventDefault();
+        const query = e.target.querySelector('input').value.trim();
+        if (query) showToast('🔍 "' + query + '" এর জন্য সার্চ হচ্ছে...', 'info');
+      }
+
+      // 🎠 স্লাইডার
+      function showSlide(index) {
+        document
+          .querySelectorAll('.slide')
+          .forEach((s, i) => s.classList.toggle('hidden', i !== index));
+        document
+          .querySelectorAll('.slider-dot')
+          .forEach((d, i) => d.classList.toggle('active', i === index));
+        currentSlide = index;
+      }
+      function nextSlide() {
+        showSlide((currentSlide + 1) % totalSlides);
+      }
+      function prevSlide() {
+        showSlide((currentSlide - 1 + totalSlides) % totalSlides);
+      }
+      function goToSlide(index) {
+        showSlide(index);
+      }
+      function startAutoSlide() {
+        autoSlideInterval = setInterval(nextSlide, 5000);
+      }
+
+      // 📱 WhatsApp অর্ডার ফাংশন ✅
+      function orderOnWhatsApp(productName, price) {
+        const phone = '8801576762848'; // ✅ আপনার নম্বর
+        const message = `আসসালামু আলাইকুম!%0A%0Aআমি এই প্রোডাক্ট কিনতে চাই:%0A%0A📦 প্রোডাক্ট: ${productName}%0A💰 দাম: ৳${price}%0A%0Aআমার তথ্য:%0A👤 নাম:%0A📍 ঠিকানা:%0A📱 ফোন:%0A%0Aধন্যবাদ!`;
+        const whatsappURL = `https://wa.me/${phone}?text=${message}`;
+        window.open(whatsappURL, '_blank');
+      }
+
+      // 🔼 ব্যাক টু টপ
+      function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // 🔔 টোস্ট নোটিফিকেশন
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const colors = { success: 'bg-primary', error: 'bg-danger', info: 'bg-gray-800' };
+        const toast = document.createElement('div');
+        toast.className = `toast-enter ${colors[type]} text-white px-4 py-3 rounded-lg shadow-lg flex items-center gap-2 max-w-xs sm:max-w-sm text-sm`;
+        toast.innerHTML = `<span class="flex-1">${message}</span><button onclick="this.parentElement.classList.add('toast-exit'); setTimeout(() => this.parentElement.remove(), 400)" class="text-white/80 hover:text-white text-lg leading-none">&times;</button>`;
+        container.appendChild(toast);
+        setTimeout(() => {
+          if (toast.parentElement) {
+            toast.classList.add('toast-exit');
+            setTimeout(() => toast.remove(), 400);
+          }
+        }, 3000);
+      }
+
+      // 📜 স্ক্রল ইভেন্ট
+      window.addEventListener('scroll', () => {
+        const btn = document.getElementById('backToTop');
+        if (window.scrollY > 400) {
+          btn.classList.remove('opacity-0', 'invisible');
+          btn.classList.add('opacity-100', 'visible');
+        } else {
+          btn.classList.add('opacity-0', 'invisible');
+          btn.classList.remove('opacity-100', 'visible');
+        }
+      });
+
+      // 🚀 পেজ লোড
+      document.addEventListener('DOMContentLoaded', () => {
+        startAutoSlide();
+        console.log('✅ ঘরের বাজার - WhatsApp অর্ডার সিস্টেম চালু!');
+        console.log('📱 WhatsApp: +880 1576-762848');
+      });
+    </script>
+  </body>
+</html>
